@@ -19,7 +19,7 @@ Backend Developers, Frontend Developers, Full-Stack Engineers, QA/SDETs
 
 ## Learning Objectives
 
-By the end of this lab, participants will be able to:
+By the end of this lab, you  will be able to:
 
 * Install and configure the GitHub Copilot extension in VS Code
 * Understand Copilot's licensing model and how it's activated per-user
@@ -97,7 +97,7 @@ def calculate_discount(price, customer_type):
 
 ### Discussion Point
 
-Ask participants: which alternative suggestion was most defensive about edge cases? This sets up the value of instructions files (covered in Lab 2 of this series).
+Ask you : which alternative suggestion was most defensive about edge cases? This sets up the value of instructions files (covered in Lab 2 of this series).
 
 ---
 
@@ -185,7 +185,7 @@ Generate unit tests for this function covering edge cases
 
 ---
 
-# LAB 5: Copilot Chat Panel — Slash Commands, Chat Participants & Variables
+# LAB 5: Copilot Chat Panel — Slash Commands, Chat you  & Variables
 
 ## Concept
 
@@ -195,7 +195,7 @@ Three building blocks make Chat panel prompts precise:
 
 * **Slash commands** (`/explain`, `/fix`, ...) — tell Copilot *what kind of task* to perform
 * **Chat variables** (`#file`, `#selection`, `#codebase`, ...) — tell Copilot *what to look at*
-* **Chat participants** (`@workspace`, `@vscode`, `@terminal`, ...) — tell Copilot *which specialist* to route the question to
+* **Chat you ** (`@workspace`, `@vscode`, `@terminal`, ...) — tell Copilot *which specialist* to route the question to
 
 Combining all three (e.g., `@workspace /fix #file:orderService.js`) is what produces the most accurate results — this lab practices each in isolation first, then combined.
 
@@ -265,7 +265,7 @@ in error handling between them.
 
 ---
 
-## 5.3 — Chat Participants: `@workspace`, `@vscode`, `@terminal`
+## 5.3 — Chat you : `@workspace`, `@vscode`, `@terminal`
 
 `@workspace` is the most important participant for day-to-day development — it lets Copilot search across your **entire open workspace/repo**, not just open tabs, to answer questions or make changes.
 
@@ -315,7 +315,7 @@ Copilot reads the terminal's recent output and gives a targeted explanation tied
 
 ---
 
-## 5.4 — Combining Commands, Variables & Participants
+## 5.4 — Combining Commands, Variables & you 
 
 ### Hands-on Task F: Full Combination
 
@@ -326,7 +326,7 @@ Generate tests for edge cases only — assume happy-path tests already exist.
 
 ### Expected Outcome
 
-* Participants see how stacking a participant + command + variable narrows and sharpens the result compared to any single element used alone (Task A vs. Task F)
+* you  see how stacking a participant + command + variable narrows and sharpens the result compared to any single element used alone (Task A vs. Task F)
 
 ### Wrap-up Comparison Table
 
@@ -353,7 +353,7 @@ Copilot doesn't just look at the current line — it considers, in increasing or
 * Explicit references in Copilot Chat: `#file`, `#selection`, `#codebase`
 * The indexed workspace, when a `@workspace` participant is used
 
-This lab runs three scenarios, each isolating **one** context source at a time, so participants can see its individual effect rather than a blended one.
+This lab runs three scenarios, each isolating **one** context source at a time, so you  can see its individual effect rather than a blended one.
 
 ## Scenario 1: Inline Suggestions — Open Tabs as Context
 
@@ -365,7 +365,7 @@ This lab runs three scenarios, each isolating **one** context source at a time, 
 
 ### Expected Outcome
 
-Participants directly observe that **having relevant files open** materially improves inline suggestion accuracy, even without explicitly referencing the file.
+you  directly observe that **having relevant files open** materially improves inline suggestion accuracy, even without explicitly referencing the file.
 
 ---
 
@@ -391,7 +391,7 @@ A three-way comparison table, filled in live:
 
 ### Discussion Point
 
-`#file` gives precise, deliberate control (good when you know exactly what's relevant); `@workspace` trades some precision for convenience by searching the repo itself (good for exploratory questions). Ask participants: for a large, unfamiliar codebase, which would they reach for first?
+`#file` gives precise, deliberate control (good when you know exactly what's relevant); `@workspace` trades some precision for convenience by searching the repo itself (good for exploratory questions). Ask you : for a large, unfamiliar codebase, which would they reach for first?
 
 ---
 
@@ -404,7 +404,7 @@ A three-way comparison table, filled in live:
 
 ### Expected Outcome
 
-Participants see that dumping an entire large file into context isn't always better than a precise, scoped selection — Copilot can lose focus or summarize instead of answering precisely when given too much irrelevant surrounding code.
+you  see that dumping an entire large file into context isn't always better than a precise, scoped selection — Copilot can lose focus or summarize instead of answering precisely when given too much irrelevant surrounding code.
 
 ### Discussion Point
 
@@ -417,7 +417,7 @@ This motivates a practical habit: **scope context as narrowly as the question al
 * Copilot in VS Code offers three complementary modes: **inline suggestions**, **inline chat**, and the **chat panel** — each suited to different tasks
 * Comment-driven development is a lightweight but powerful way to guide Copilot's output
 * Inline Chat is best for quick, scoped edits; the Chat panel is best for exploration and multi-step reasoning
-* Slash commands (`/explain`, `/fix`, `/tests`, `/doc`, `/optimize`) tell Copilot *what task* to do; variables (`#file`, `#selection`) tell it *what to look at*; participants (`@workspace`, `@terminal`, `@vscode`) tell it *where to search or which specialist to use* — combining all three gives the sharpest results
+* Slash commands (`/explain`, `/fix`, `/tests`, `/doc`, `/optimize`) tell Copilot *what task* to do; variables (`#file`, `#selection`) tell it *what to look at*; you  (`@workspace`, `@terminal`, `@vscode`) tell it *where to search or which specialist to use* — combining all three gives the sharpest results
 * `@workspace` trades precision for convenience by searching the whole repo automatically; `#file`/`#selection` give deliberate, narrow control — neither is strictly better, they suit different situations
 * More context isn't always better — overly broad context (e.g., a huge file via `#file`) can dilute a precise answer; scope context as narrowly as the question allows
 * Copilot's suggestion quality is directly tied to what context (open files, comments, selections, workspace index) it can see
