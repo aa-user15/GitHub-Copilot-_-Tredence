@@ -170,6 +170,43 @@ Scope:      exactly which file/function — nothing else
 Constraint: what NOT to change or import
 ```
 
+
 ---
 
-*Simplified lab — condensed from the full Prompt Engineering Best Practices series*
+
+## Quick Reference — The Four Principles
+
+| Principle | Rule | Anti-pattern to avoid |
+|---|---|---|
+| **Single** | One task per prompt | Task bundling — combining auth + DB + tests in one prompt |
+| **Specific** | Name the framework, fields, error codes, and constraints explicitly | "Create a user API" — Copilot decides everything |
+| **Short** | Target under 25 words for inline prompts | "enterprise-grade scalable best practices" — triggers scope creep |
+| **Surround** | Ensure imports, types, and shared state are visible above the prompt | Context starvation — prompting on a blank file |
+
+## Quick Reference — Scope-Safe Prompt Template
+
+```python
+# Task:       [Verb] + [what to build] + [expected behaviour]
+# Scope:      [Exact file, function, or line range — nothing else]
+# Constraint: [What NOT to do, what NOT to import, what NOT to modify]
+# Format:     [Return type, error style, naming convention]
+```
+
+## Quick Reference — Anti-Pattern Red Flags
+
+If your prompt contains any of these phrases, rewrite it before using it:
+
+| Red flag phrase | Why it's dangerous |
+|---|---|
+| `refactor this entire file` | No scope boundary — everything is at risk |
+| `fix the bug` | No bug specified — Copilot guesses |
+| `make the tests pass` | Copilot may delete or weaken tests |
+| `add validation` | Applied everywhere, may add new libraries |
+| `update the schema` | May drop or rename existing columns |
+| `best practices` | Undefined standard — triggers scope creep |
+| `and also` | Multiple tasks — split into separate prompts |
+| `if possible` | Signals optionality — Copilot will include it |
+
+---
+
+END
