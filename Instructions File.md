@@ -12,7 +12,7 @@ Backend Developers, Frontend Developers, Full-Stack Engineers, QA/SDETs
 
 ## Learning Objectives
 
-By the end of this lab, participants will be able to:
+By the end of this lab, you  will be able to:
 
 * Understand what a **GitHub Copilot Instructions file** is
 * Create and structure `.github/copilot-instructions.md`
@@ -89,7 +89,7 @@ Add the following content:
 
 # LAB 2: Baseline Comparison — Before the Instructions File
 
-Before adding any project-specific rules, capture a baseline so participants can see the effect of the instructions file later.
+Before adding any project-specific rules, capture a baseline so we can see the effect of the instructions file later.
 
 ## Hands-on Task
 
@@ -107,7 +107,7 @@ Create a GET API to fetch orders by customerId
 2. Note whether it includes: input validation, pagination, specific HTTP status codes, logging, or PII handling
 3. Keep this file for comparison in Lab 3
 
-> This baseline step is what makes the later "before vs. after" comparison meaningful — without it, participants can't objectively evaluate the instructions file's impact.
+> This baseline step is what makes the later "before vs. after" comparison meaningful — without it, you  can't objectively evaluate the instructions file's impact.
 
 ---
 
