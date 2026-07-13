@@ -4,13 +4,6 @@
 
 **Writing Effective, Scope-Bounded Prompts**
 
-## Target Audience
-
-Backend Developers, Frontend Developers, Full-Stack Engineers, QA/SDETs
-
-## Estimated Duration
-
-60–75 minutes
 
 ## Prerequisites
 
