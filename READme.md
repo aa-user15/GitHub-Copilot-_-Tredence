@@ -30,4 +30,4 @@ Run the labs in order — each one assumes familiarity built in the previous:
 
 ---
 
-*Last updated to reflect the current Prompt Engineering lab — July 2026*
+
