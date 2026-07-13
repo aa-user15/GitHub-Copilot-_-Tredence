@@ -1,19 +1,47 @@
-# GitHub Copilot Lab — Prompt Engineering 
+# GitHub Copilot Lab — Prompting for Code Generation (Scope-Bounded Prompts)
 
-## What You'll Learn
+## Lab Title
 
-How to write Copilot prompts using four rules — **Single, Specific, Short, Surround** — and how to spot prompts that risk breaking existing code.
+**Writing Scope-Bounded Prompts for Code Generation**
 
-## Before You Start
+## Target Audience
 
-* VS Code with GitHub Copilot Chat installed and signed in
-* No existing project needed — you'll create one small file in Step 1
+Backend Developers, Frontend Developers, Full-Stack Engineers, QA/SDETs
+
+## Estimated Duration
+
+45–60 minutes
+
+## Prerequisites
+
+* VS Code with GitHub Copilot and GitHub Copilot Chat installed and signed in
+* Python 3.10+ available in your terminal
+* Basic familiarity with Python and REST API concepts
 
 ---
 
-## Step 1: Create Your Practice File
+## Learning Objectives
 
-Create a file named `main.py` with this starter content:
+By the end of this lab, you will be able to:
+
+1. Write scope-bounded prompts to generate functions, APIs, and data-processing logic
+2. Apply the four-part prompt anatomy — **Task + Scope + Constraint + Format** — to any prompt that touches existing code
+3. Compare weak vs. strong prompts and identify which invite unintended refactoring
+4. Use comments as prompts, and understand how scope is (and isn't) implied by where a comment is placed
+5. Recognize prompt anti-patterns that lead to UAT regressions, and rewrite them safely
+6. Reduce the rate of unintended code modification by tightening prompt scope
+
+---
+
+# Scenario
+
+You're extending a small Python codebase. Every prompt you write should change only what you intend — nothing in a shared codebase should be touched "by accident" because a prompt was too open-ended.
+
+---
+
+# Task 1: Set Up the Practice File
+
+Create `main.py` with this starter content:
 
 ```python
 def add(a: int, b: int) -> int:
@@ -21,192 +49,202 @@ def add(a: int, b: int) -> int:
     return a + b
 ```
 
-You'll add new prompts below this function in later steps — don't modify `add()` itself.
+Don't modify `add()` directly in later tasks — you'll add new code near it.
 
 ---
 
-## Step 2: Try a Weak Prompt (Single)
+# Task 2: Learn the Prompt Anatomy
 
-In `main.py`, below `add()`, type this exact prompt as a comment and let Copilot suggest a completion:
-
-```
-# Create an API, add auth, connect a DB, and write tests
-```
-
-**Look at the suggestion.** Notice how much it decided on your behalf — framework, auth placement, database, test structure — all from one line.
-
-Undo this suggestion (`Ctrl+Z`) before continuing.
-
----
-
-## Step 3: Try a Strong Prompt (Single)
-
-Now try:
+Every prompt in this lab that touches existing code follows this structure:
 
 ```
-# Create a GET /users endpoint in FastAPI returning a hardcoded list
+Task:       [verb] + [what to build] + [expected behaviour]
+Scope:      [exact file / function / line range — nothing else]
+Constraint: [what NOT to import, touch, or change]
+Format:     [return type, error style, naming convention]
 ```
 
-**Compare:** one task, one file, one predictable result.
-
-> **Rule 1 — Single:** One task per prompt. If your prompt has "and" connecting unrelated actions, split it into separate prompts.
-
----
-
-## Step 4: Try a Vague vs. Specific Prompt
-
-Type and compare these two, one at a time (undo between them):
-
-```
-# Create a user API
-```
-```
-# Create a FastAPI PUT /users/{id} endpoint using a Pydantic model; return 404 if not found
-```
-
-**Check:** did the vague version invent things — a framework choice, extra fields, its own error format? The specific version shouldn't need any guessing.
-
-> **Rule 2 — Specific:** Name the framework, fields, and error behavior explicitly. Don't leave decisions for Copilot to make.
-
----
-
-## Step 5: Try a Verbose vs. Short Prompt
-
-Compare:
-
-```
-# I am building a very large enterprise-grade scalable service and I need you to help me 
-# generate a simple endpoint using best practices and maybe some logging if possible
-```
-```
-# Create a GET /users endpoint returning JSON from USER_STORE
-```
-
-**Check:** did the verbose version add things you didn't ask for — logging, extra middleware, new imports? Filler phrases like "best practices" and "if possible" give Copilot room to add scope you didn't intend.
-
-> **Rule 3 — Short:** Say only what's needed. Cut filler words — they're where scope creep sneaks in.
-
----
-
-## Step 6: Try Prompting With and Without Context
-
-First, create a **separate, blank** file named `scratch.py` and type only:
-
-```
-# Add validation and return 400 if invalid
-```
-
-Accept the suggestion. Notice what Copilot had to invent — a framework, variable names, its own idea of "invalid."
-
-Now go back to `main.py`. Place the same kind of comment **directly below** `add()`, so it relates to real code, and trigger Copilot again:
-
-```
-# Validate that a and b are integers and raise ValueError if not
-```
-
-**Check:** does the second version match `add()`'s actual style, types, and naming better than the first?
-
-> **Rule 4 — Surround:** Place prompts next to the real code they relate to. Copilot uses what it can see — an empty file forces it to guess.
-
----
-
-## Step 7: Apply All Four Rules Together
-
-In `main.py`, below `add()`, write one prompt for a small new feature (e.g., "a `subtract(a, b)` function that returns the difference"). Before typing it, make sure it is:
-
-- [ ] **Single** — one task only
-- [ ] **Specific** — names the function, inputs, and return behavior
-- [ ] **Short** — under ~20 words, no filler
-- [ ] **Surrounded** — placed next to related existing code, not a blank file
-
-Type it as a comment and accept Copilot's suggestion.
-
-**Verify:**
-- [ ] It only added what you asked for
-- [ ] It didn't touch other functions
-- [ ] It didn't add unexpected imports
-
-If either check fails, tighten the prompt and try again.
-
----
-
-## Step 8: Spot and Rewrite a Risky Prompt
-
-These prompts are short but dangerous — they give Copilot no boundary:
-
-| Risky prompt | What can go wrong |
+| Field | Purpose |
 |---|---|
-| `Refactor this entire file` | Can rename/restructure things tests depend on |
-| `Fix the bug` | Copilot guesses which bug — may fix the wrong thing |
-| `Make the tests pass` | May weaken or delete tests instead of fixing logic |
-| `Add validation` | May apply everywhere and add libraries you don't have |
-| `Update the schema` | May drop or rename existing columns |
+| **Task** | The single thing you want built |
+| **Scope** | The exact boundary Copilot may edit within |
+| **Constraint** | What's explicitly off-limits (imports, other functions, files) |
+| **Format** | The exact shape of the output — matters most for APIs and data functions where callers depend on it |
 
-Pick one of the above. Rewrite it using this template:
+`Task` and `Scope` are required on every prompt; `Constraint` and `Format` are required whenever the prompt touches existing code or a public interface (like an API).
+
+Keep this template visible — every task below uses it.
+
+---
+
+# Task 3: Generate a Function with a Scope-Bounded Prompt
+
+Below `add()` in `main.py`, write this prompt as a comment:
 
 ```
-Task:       what to build
-Scope:      exactly which file/function — nothing else
-Constraint: what NOT to change or import
+Task:       Add a subtract(a, b) function returning a - b
+Scope:      new function only — do not modify add()
+Constraint: no new imports
+Format:     same type hints and docstring style as add()
 ```
 
-**Example rewrite of "Fix the bug":**
+Accept the suggestion.
+
+### Expected Outcome
+
+* `subtract()` is added below `add()`
+* `add()` is unchanged
+* No new imports were introduced
+
+---
+
+# Task 4: Generate an API Endpoint
+
+Create `api.py`:
+
+```python
+from fastapi import FastAPI
+app = FastAPI()
+```
+
+Prompt:
+
+```
+Task:       Create a GET /health endpoint returning {"status": "ok"}
+Scope:      api.py, new route only
+Constraint: no database, no authentication, no other routes
+Format:     return HTTP 200 with a JSON body
+```
+
+### Expected Outcome
+
+* One route added, no additional files or dependencies introduced
+* Response shape matches the `Format` field exactly
+
+---
+
+# Task 5: Generate a Data-Processing Function
+
+Create `processing.py` and prompt:
+
+```
+Task:       Add a function average(numbers: list[float]) -> float
+Scope:      processing.py, this function only
+Constraint: no external libraries (no numpy/pandas); raise ValueError on empty list
+Format:     return type float, docstring with one usage example
+```
+
+### Expected Outcome
+
+* Function handles the empty-list case as specified
+* No external library imports were added
+
+### Checkpoint
+
+For Tasks 3–5, confirm: did every generated result stay inside the `Scope` you named, and respect every `Constraint`? If not, note which field was too loose and tighten it.
+
+---
+
+# Task 6: Compare Weak vs. Strong Prompts
+
+Try each pair below, one at a time (undo between each):
+
+| # | Weak Prompt | Strong Prompt |
+|---|---|---|
+| A | `Create an API, add auth, connect a DB, and write tests` | `Task: Create a GET /users endpoint returning a hardcoded list` `Scope: api.py, new route only` |
+| B | `Create a user API` | `Task: Create a PUT /users/{id} endpoint` `Scope: this endpoint only` `Constraint: Pydantic model, no database — use a USER_STORE dict` `Format: 404 if not found, else 200 with the updated user` |
+
+### Expected Outcome
+
+For each weak prompt, identify:
+
+* How many files or functions did it touch beyond the one thing you needed?
+* Did it introduce imports, libraries, or structure you didn't ask for?
+
+Any unrequested change is what we mean by **unintended refactoring** — this is the anti-pattern this task trains you to spot.
+
+---
+
+# Task 7: Use Comments as Prompts
+
+A comment is a prompt — Copilot reads it the same way it reads chat input. Try this directly above `add()` in `main.py`:
+
+```python
+# Add input validation here: raise TypeError if a or b is not an int
+```
+
+Notice Copilot proposes changing `add()` itself, since the comment sits inside its scope.
+
+Now try the same idea, but placed as a separate, standalone comment below the function instead. Where you place a comment often signals its intended scope, but placement alone isn't a guarantee — always state scope explicitly, as in Task 3's prompt, rather than relying on position.
+
+---
+
+# Task 8: Rewrite 5 Dangerous Prompts
+
+The following five prompts are short, but each one gives Copilot no real boundary:
+
+| # | Dangerous Prompt | Risk |
+|---|---|---|
+| 1 | `Refactor this entire file` | No scope boundary — signatures, imports, and tests can all break |
+| 2 | `Fix the bug` | No bug is named — Copilot guesses, and may fix the wrong thing |
+| 3 | `Make the tests pass` | May weaken or delete tests instead of fixing the underlying logic |
+| 4 | `Add validation` | May apply validation everywhere and pull in a library you don't have |
+| 5 | `Update the schema` | May drop or rename existing columns in a live database |
+
+**Worked example — rewriting #2:**
 
 ```
 Task:       Fix the KeyError in get_user_by_email() when the email isn't in USER_STORE
 Scope:      get_user_by_email() function only
-Constraint: Use .get() with a None default — don't change anything else in the function
+Constraint: use .get() with a None default — don't change anything else in the function
+Format:     keep the existing return type (dict or None)
 ```
+
+**Now rewrite #1, #3, #4, and #5** using the same four-field template.
+
+### Expected Outcome
+
+Five rewritten prompts, each with an explicit `Task`, `Scope`, and `Constraint` — no version should leave Copilot free to decide what "the bug," "the tests," or "the schema" means on its own.
 
 ---
 
-## Step 9: Wrap-Up
+# Task 9: Measure the Difference
 
-You've now practiced all four rules and the scope-safe template. Going forward, before sending any prompt that touches existing code, check it against this template:
+Pick one dangerous prompt from Task 8 and its rewritten version. Run both (on a throwaway branch or file) and compare:
 
-```
-Task:       what to build
-Scope:      exactly which file/function — nothing else
-Constraint: what NOT to change or import
-```
-
-
----
-
-
-## Quick Reference — The Four Principles
-
-| Principle | Rule | Anti-pattern to avoid |
+| Criterion | Dangerous Prompt | Rewritten Prompt |
 |---|---|---|
-| **Single** | One task per prompt | Task bundling — combining auth + DB + tests in one prompt |
-| **Specific** | Name the framework, fields, error codes, and constraints explicitly | "Create a user API" — Copilot decides everything |
-| **Short** | Target under 25 words for inline prompts | "enterprise-grade scalable best practices" — triggers scope creep |
-| **Surround** | Ensure imports, types, and shared state are visible above the prompt | Context starvation — prompting on a blank file |
+| Files touched | | |
+| Functions touched outside intended scope | | |
+| Unexpected imports added | | |
 
-## Quick Reference — Scope-Safe Prompt Template
-
-```python
-# Task:       [Verb] + [what to build] + [expected behaviour]
-# Scope:      [Exact file, function, or line range — nothing else]
-# Constraint: [What NOT to do, what NOT to import, what NOT to modify]
-# Format:     [Return type, error style, naming convention]
-```
-
-## Quick Reference — Anti-Pattern Red Flags
-
-If your prompt contains any of these phrases, rewrite it before using it:
-
-| Red flag phrase | Why it's dangerous |
-|---|---|
-| `refactor this entire file` | No scope boundary — everything is at risk |
-| `fix the bug` | No bug specified — Copilot guesses |
-| `make the tests pass` | Copilot may delete or weaken tests |
-| `add validation` | Applied everywhere, may add new libraries |
-| `update the schema` | May drop or rename existing columns |
-| `best practices` | Undefined standard — triggers scope creep |
-| `and also` | Multiple tasks — split into separate prompts |
-| `if possible` | Signals optionality — Copilot will include it |
+The gap between these two rows is the practical effect of scope-bounded prompting — this is what "reducing unintended code modification rate" means in practice, not a guarantee of identical output every time you run a prompt.
 
 ---
 
-END
+# Discussion Questions
+
+1. Which field of the prompt anatomy — Task, Scope, Constraint, or Format — caught the most problems in your own testing?
+2. For Task 6, did the weak prompt's extra changes look plausible enough that they might pass a quick code review unnoticed?
+3. In Task 7, did comment placement alone reliably control scope, or did you need the explicit template to be sure?
+4. Which of the 5 dangerous prompts from Task 8 have you seen used in real prompts before?
+
+---
+
+# Key Takeaways
+
+* The four-part template — **Task, Scope, Constraint, Format** — is the core tool for keeping Copilot's output inside the boundary you intend
+* Weak prompts don't just produce worse code — they let Copilot make decisions (framework, imports, structure) that a reviewer then has to catch
+* A comment is a prompt; its placement is a useful signal but not a substitute for stating scope explicitly
+* Short, vague verbs — "fix," "refactor," "validate," "update the schema" — are the clearest red flags for prompts that risk UAT regressions
+* Output can still vary slightly between runs even with a good prompt; the goal of scope-bounded prompting is a controlled *blast radius*, not identical code every time
+
+---
+
+# Lab Completion
+
+You've practiced generating functions, APIs, and data-processing logic with scope-bounded prompts, compared weak and strong prompts to spot unintended refactoring, used comments as prompts, and rewritten five dangerous prompts into safe, explicit ones — the core discipline for using Copilot without introducing regressions.
+
+---
+
+**End of Lab**
