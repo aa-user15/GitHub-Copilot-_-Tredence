@@ -341,7 +341,7 @@ Have each participant fill this in after completing 5.1–5.4:
 
 ---
 
-# LAB 6: Understanding Copilot's Context Window
+# LAB 6: Understanding Copilot's Context Window(Optional - Sel Excercise)
 
 ## Concept
 
