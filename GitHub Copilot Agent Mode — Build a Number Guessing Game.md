@@ -4,15 +4,6 @@
 
 **Building and Iterating on an Application with GitHub Copilot Agent Mode**
 
-## Target Audience
-
-Backend Developers, Frontend Developers, Full-Stack Engineers, QA/SDETs
-
-## Estimated Duration
-
-* **Core lab (Tasks 1–6):** ~45–60 minutes
-* **Extension tasks (7–11):** ~45–60 minutes
-* **Challenge exercise:** open-ended (30+ minutes), optional / take-home
 
 ---
 
