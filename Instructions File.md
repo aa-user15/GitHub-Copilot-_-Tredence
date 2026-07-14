@@ -4,9 +4,6 @@
 
 **Creating and Using GitHub Copilot Instructions Files (Repository-Wide and Path-Specific)**
 
-## Target Audience
-
-Backend Developers, Frontend Developers, Full-Stack Engineers, QA/SDETs
 
 ---
 
