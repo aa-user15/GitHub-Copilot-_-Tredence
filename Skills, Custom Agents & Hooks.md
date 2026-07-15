@@ -1,7 +1,7 @@
-# GitHub Copilot  — Skills, Custom Agents & Hooks
+# GitHub Copilot Customization Lab — Skills, Custom Agents & Hooks
+
 
 **Building Reusable Skills, Custom Agents, and Deterministic Hooks**
-
 
 ## Prerequisites
 
@@ -33,9 +33,18 @@ By the end of this lab you will be able to:
 
 # Section 1 — Skills
 
-A skill is a folder of on-demand knowledge Copilot loads only when a task matches its `description` — not on every request.
+A skill is a folder of on-demand knowledge Copilot loads only when a task matches its `description` — not on every request. Skills are an open, portable spec — the same `SKILL.md` format works across Copilot, the Copilot CLI, VS Code, and other compatible agents.
+
+### Scope & Location
+
+| Scope | Location |
+|---|---|
+| Project-specific (shared with team, committed to repo) | `.github/skills/` |
+| Personal (used across all your projects) | `~/.copilot/skills/` |
 
 ## Step 1: Create the Skill Folder and File
+
+Folder name should be lowercase, hyphenated, and descriptive:
 
 ```
 .github/skills/incident-triage/SKILL.md
@@ -117,6 +126,27 @@ Copilot should recognize the description match and follow the skill's procedure 
 
 A custom agent is a persona with a restricted toolset and standing instructions — useful when you want the *same* specialized behavior every time, regardless of who's asking or how the prompt is phrased.
 
+### Scope & Location
+
+| Scope | Location |
+|---|---|
+| Repository (shared with team) | `.github/agents/` |
+| Personal (across all projects) | `~/.copilot/agents/` |
+| Enterprise-wide | `/agents/` in the org's `.github-private` repo |
+
+### Frontmatter Fields
+
+Only `description` is strictly required. Common fields:
+
+| Field | Purpose |
+|---|---|
+| `name` | Display name (defaults to filename if omitted) |
+| `description` | What the agent does — required |
+| `tools` | Restrict which tools it can use (omit = all tools) |
+| `model` | Pin a specific model (VS Code / IDEs) |
+| `mcp-servers` | Attach agent-specific MCP servers |
+| `handoffs` | Define hand-off buttons to other agents |
+
 ## Step 5: Create the Agent File
 
 Filename must end in `.agent.md`:
@@ -185,9 +215,26 @@ If any of these fail, compare the actual behavior against the "Never do" list �
 
 Hooks are deterministic — they don't involve the model "deciding" anything. A hook fires on an event (like `preToolUse`) and can block or modify an action regardless of what the agent or prompt intended.
 
+### Common Hook Events
+
+| Event | Fires when |
+|---|---|
+| `sessionStart` | A new Copilot agent session begins |
+| `userPromptSubmitted` | The user submits a chat prompt |
+| `preToolUse` | Just before Copilot runs a tool (e.g. a shell command or file edit) |
+| `postToolUse` | Just after a tool finishes running |
+| `errorOccurred` | A tool call or session hits an error |
+
+### Scope & Location
+
+| Scope | Location |
+|---|---|
+| Repository (shared with team) | `.github/hooks/` |
+| Personal (across all projects) | `~/.copilot/hooks/` |
+
 ## Step 7: Write and Test a Blocking Hook
 
-Create the hook config:
+Create the hook config — name it however you like, but it must be `.json` and live in the hooks folder:
 
 ```
 .github/hooks/safety-checks.json
@@ -205,7 +252,9 @@ Create the hook config:
 }
 ```
 
-Create the script it calls:
+Each hook entry specifies an `event` to listen for, plus the command to run. Include **both** a `bash` key (Linux/macOS) and a `powershell` key (Windows) so the hook works cross-platform — Copilot automatically picks the right one for the user's OS.
+
+Create the script it calls. The hook receives session/tool data as JSON on stdin (e.g. `toolName`, `toolArgs`, `cwd`, `timestamp`) — your script reads that, decides what to do, and returns output Copilot uses to block or modify the action:
 
 ```
 scripts/hooks/block-dangerous-commands.sh
