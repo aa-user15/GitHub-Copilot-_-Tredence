@@ -38,8 +38,12 @@ Before starting, ensure you have:
 ### Getting a Token
 
 1. Go to GitHub → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**
-2. Create a new token and give it the **`models:read`** permission
-3. Copy the token
+2. Click **Generate new token**
+3. Give it a **Token name** — e.g. `models:read token` — so you can recognize it later in your token list
+4. Leave **Repository access** as **Public repositories** (no repo access is needed for this lab)
+5. Under **Permissions**, add the **Account** permission **Models**, and set it to **Read-only**
+6. Click **Generate token** and copy it — you won't be able to see it again after leaving the page
+
 
 Install Promptfoo if needed:
 
