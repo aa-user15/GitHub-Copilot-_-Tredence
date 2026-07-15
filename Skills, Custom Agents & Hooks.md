@@ -94,6 +94,80 @@ description: 'Triage production incidents and failed deployments. Use when: a pi
 
 A minimal `postmortem-template.md` and `check-logs.sh` are enough for this lab — they just need to exist so the skill's instructions have something real to reference.
 
+```
+postmortem-template.md
+```
+
+```markdown
+# Postmortem: [Incident Title]
+
+## Severity Matrix
+| Severity | Definition | Response Time |
+|---|---|---|
+| SEV-1 | Full outage or data loss, customer-facing | Immediate |
+| SEV-2 | Major feature broken, significant customer impact | < 30 min |
+| SEV-3 | Partial degradation, workaround exists | < 4 hours |
+| SEV-4 | Minor issue, no customer impact | Next business day |
+
+## Summary
+_One paragraph: what happened, and the customer-facing impact._
+
+## Timeline
+| Time (UTC) | Event |
+|---|---|
+| | Alert fired |
+| | Investigation started |
+| | Root cause identified |
+| | Fix deployed |
+| | Confirmed resolved |
+
+## Root Cause
+_What actually caused this — not just the symptom._
+
+## Impact
+- Services affected:
+- Customers affected:
+- Duration:
+
+## Action Items
+| Action | Owner | Due Date |
+|---|---|---|
+| | | |
+```
+
+`check-logs.sh`:
+
+```bash
+#!/bin/bash
+# Pulls the last 200 error-level logs for a given service.
+# Lab version: prints mock log lines so the exercise runs without
+# real infrastructure. Replace the body with your actual log query
+# (e.g. `kubectl logs`, `docker logs`, or a Datadog/CloudWatch CLI call).
+
+SERVICE=$1
+
+if [ -z "$SERVICE" ]; then
+  echo "Usage: ./check-logs.sh <service-name>"
+  exit 1
+fi
+
+echo "Fetching last 200 error-level logs for: $SERVICE"
+echo "---"
+
+# --- Mock output for lab purposes ---
+for i in {1..5}; do
+  echo "$(date -u -d "-$i min" +%Y-%m-%dT%H:%M:%SZ) ERROR [$SERVICE] connection timeout to downstream dependency (attempt $i)"
+done
+```
+
+Make it executable:
+
+```bash
+chmod +x .github/skills/incident-triage/check-logs.sh
+```
+
+These are intentionally lightweight — `check-logs.sh` prints mock output so the exercise runs without real infrastructure. In a real project, replace the script body with your actual log query.
+
 ## Step 3: Confirm Discovery
 
 In VS Code Chat, run:
