@@ -57,6 +57,8 @@ Set your token:
 export GITHUB_TOKEN=your_github_token
 ```
 
+| Paste your copied token in place of `your_github_token`
+
 ---
 
 ## Lab Scenario
