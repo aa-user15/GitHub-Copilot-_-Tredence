@@ -135,7 +135,9 @@ _What actually caused this — not just the symptom._
 | | | |
 ```
 
-`check-logs.sh`:
+```
+check-logs.sh
+```
 
 ```bash
 #!/bin/bash
